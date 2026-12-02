@@ -1,0 +1,27 @@
+---
+componentName: sila
+
+strings:
+    productName:         Sila Linux
+    shortProductName:    Sila
+    version:             1.0
+    shortVersion:        1.0
+    versionedName:       Sila Linux 1.0
+    shortVersionedName:  Sila 1.0
+    bootloaderEntryName: Sila Linux
+    productUrl:          https://github.com/TTYhhj77/Sila-Linux
+    releaseNotesUrl:     https://github.com/TTYhhj77/Sila-Linux/releases
+
+images:
+    productLogo:         "/usr/share/sila/branding/sila-logo-dark-bg.svg"
+    productIcon:         "/usr/share/sila/branding/sila-logo.svg"
+    productWelcome:      "/usr/share/sila/branding/sila-logo.svg"
+
+slideshow:               "show.qml"
+slideshowAPI:            2
+
+style:
+    SidebarBackground:        "#181E25"
+    SidebarText:              "#E5E9F0"
+    SidebarTextCurrent:       "#FFFFFF"
+    SidebarBackgroundCurrent: "#2E8B8B"

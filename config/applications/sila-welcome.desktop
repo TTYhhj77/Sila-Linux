@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Sila Welcome
+Comment=Choose browsers, terminals, software packs, and system settings
+Exec=/usr/bin/sila-welcome
+Icon=/usr/share/sila/branding/sila-logo.svg
+Terminal=false
+Categories=System;Settings;

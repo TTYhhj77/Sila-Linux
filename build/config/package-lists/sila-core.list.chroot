@@ -1,0 +1,69 @@
+# Sila Linux — Core Base, Smoothness, Recovery, Firmware & Tools
+# Target: Debian 13 (trixie) amd64
+
+# Base utilities & networking
+sudo
+curl
+wget
+ca-certificates
+gnupg
+apt-transport-https
+network-manager
+wpasupplicant
+bluez
+cups
+system-config-printer
+pciutils
+usbutils
+nvidia-detect
+
+# Universal hardware firmware
+firmware-linux
+firmware-linux-nonfree
+firmware-iwlwifi
+firmware-realtek
+firmware-atheros
+firmware-amd-graphics
+firmware-misc-nonfree
+
+# Smoothness & desktop responsiveness stack
+pipewire-audio
+wireplumber
+systemd-zram-generator
+earlyoom
+power-profiles-daemon
+mesa-vulkan-drivers
+
+# Quiet Btrfs snapshot recovery (grub-btrfs installed via live hook)
+btrfs-progs
+snapper
+inotify-tools
+make
+gawk
+os-prober
+
+# Flatpak ecosystem (no Snap)
+flatpak
+
+# Friendly terminal & shell
+fish
+fastfetch
+git
+htop
+
+# Baseline browser (reliable fallback)
+firefox-esr
+
+# Fonts (English, Thai, Monospace, Emoji)
+fonts-noto
+fonts-noto-core
+fonts-noto-mono
+fonts-noto-color-emoji
+fonts-tlwg-garuda
+
+# Sila Python + PyQt6 runtime & SVG rasterizer
+python3
+python3-pyqt6
+librsvg2-bin
+polkitd
+pkexec

@@ -1,0 +1,87 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+set -euo pipefail
+
+# Sila Linux live-build hook:
+# 1. Brand /etc/os-release
+# 2. Configure GRUB defaults (quiet splash, nvidia-drm.modeset=1, os-prober for Windows dual-boot)
+# 3. Enable core smoothness services and live Desktop installer shortcut
+
+echo "[Sila Hook] Configuring OS identity..."
+cat > /etc/os-release <<'EOF'
+PRETTY_NAME="Sila Linux 1.0"
+NAME="Sila Linux"
+VERSION_ID="1.0"
+VERSION="1.0 (Trixie)"
+VERSION_CODENAME=trixie
+ID=sila
+ID_LIKE=debian
+HOME_URL="https://github.com/TTYhhj77/Sila-Linux"
+ANSI_COLOR="1;36"
+LOGO=sila-logo
+EOF
+
+echo "[Sila Hook] Configuring GRUB defaults..."
+mkdir -p /etc/default/grub.d
+cat > /etc/default/grub.d/90-sila.cfg <<'EOF'
+GRUB_DISTRIBUTOR="Sila Linux"
+GRUB_CMDLINE_LINUX_DEFAULT="quiet splash loglevel=3 rd.systemd.show_status=auto rd.udev.log_level=3 vt.global_cursor_default=0 nvidia-drm.modeset=1"
+GRUB_DISABLE_OS_PROBER=false
+EOF
+
+echo "[Sila Hook] Setting clean graphical Plymouth boot splash..."
+if command -v plymouth-set-default-theme >/dev/null 2>&1; then
+    plymouth-set-default-theme -R bgrt || plymouth-set-default-theme -R spinner || true
+fi
+
+echo "[Sila Hook] Enabling desktop smoothness services..."
+systemctl enable NetworkManager.service || true
+systemctl enable power-profiles-daemon.service || true
+systemctl enable earlyoom.service || true
+systemctl enable sddm.service || true
+
+echo "[Sila Hook] Rasterizing 4K Sila wallpapers for KDE Plasma 6..."
+if command -v rsvg-convert >/dev/null 2>&1; then
+    rsvg-convert -w 3840 -h 2160 /usr/share/sila/wallpapers/sila-slate-dark.svg -o /usr/share/sila/wallpapers/sila-slate-dark.png || true
+    rsvg-convert -w 3840 -h 2160 /usr/share/sila/wallpapers/sila-slate-light.svg -o /usr/share/sila/wallpapers/sila-slate-light.png || true
+fi
+
+cat > /usr/bin/sila-apply-default-wallpaper <<'EOF'
+#!/usr/bin/env bash
+# One-shot first-login script to apply Sila Slate wallpaper in KDE Plasma 6
+MARKER="$HOME/.config/sila/.wallpaper-applied"
+if [ -f "$MARKER" ]; then
+    exit 0
+fi
+for _ in $(seq 1 15); do
+    if pgrep -x plasmashell >/dev/null 2>&1; then
+        sleep 1
+        break
+    fi
+    sleep 1
+done
+if command -v plasma-apply-wallpaperimage >/dev/null 2>&1 && [ -f /usr/share/sila/wallpapers/sila-slate-dark.png ]; then
+    plasma-apply-wallpaperimage /usr/share/sila/wallpapers/sila-slate-dark.png || true
+fi
+mkdir -p "$HOME/.config/sila"
+touch "$MARKER"
+rm -f "$HOME/.config/autostart/sila-apply-wallpaper.desktop"
+EOF
+chmod +x /usr/bin/sila-apply-default-wallpaper
+
+echo "[Sila Hook] Removing any upstream Debian installer shortcuts/autostart..."
+rm -f /etc/xdg/autostart/*calamares*.desktop /etc/skel/Desktop/install-debian.desktop /usr/share/applications/install-debian.desktop || true
+
+echo "[Sila Hook] Creating Live Desktop installer shortcut..."
+mkdir -p /etc/skel/Desktop
+cat > /etc/skel/Desktop/install-sila.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Install Sila Linux
+Comment=Install Sila Linux to your computer
+Exec=pkexec calamares
+Icon=/usr/share/sila/branding/sila-logo.svg
+Terminal=false
+Categories=System;
+EOF
+chmod +x /etc/skel/Desktop/install-sila.desktop

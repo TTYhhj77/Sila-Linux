@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+set -euo pipefail
+
+# Sila Linux live-build hook:
+# 1. Install Liquorix Kernel (Zen-based) offline into the Live ISO alongside Debian Standard Kernel
+# 2. Install grub-btrfs from upstream (not packaged in official Debian repos)
+# 3. Preconfigure Flathub remote for Flatpak
+
+echo "[Sila Hook] Adding Liquorix kernel repository (Debian Trixie)..."
+curl -fsSL https://liquorix.net/add-liquorix-repo.sh | bash
+apt-get update
+apt-get install -y --no-install-recommends linux-image-liquorix-amd64 linux-headers-liquorix-amd64
+
+echo "[Sila Hook] Installing grub-btrfs for quiet Btrfs snapshot boot entries..."
+TMP_GB="$(mktemp -d)"
+git clone --depth 1 https://github.com/Antynea/grub-btrfs.git "${TMP_GB}"
+make -C "${TMP_GB}" install
+rm -rf "${TMP_GB}"
+
+echo "[Sila Hook] Enabling Flathub remote..."
+flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo

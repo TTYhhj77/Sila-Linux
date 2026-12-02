@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+build/out/
+build/chroot/
+build/binary/
+build/cache/
+build/.build/
+build/config/includes.chroot/
+*.iso
+*.iso.sha256

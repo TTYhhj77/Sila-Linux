@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Sila Welcome
+Comment=First-boot setup hub for Sila Linux
+Exec=/usr/bin/sila-welcome --autostart
+Icon=/usr/share/sila/branding/sila-logo.svg
+Terminal=false
+Categories=System;Settings;
+X-GNOME-Autostart-enabled=true

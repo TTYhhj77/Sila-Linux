@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Apply Sila Default Wallpaper
+Exec=/usr/bin/sila-apply-default-wallpaper
+Hidden=false
+NoDisplay=true
+X-GNOME-Autostart-enabled=true

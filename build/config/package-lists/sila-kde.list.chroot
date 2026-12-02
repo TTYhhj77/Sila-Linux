@@ -1,0 +1,26 @@
+# Sila Linux — Default Desktop Environment (KDE Plasma 6) & Live Installer
+# Curated to stay clean, balanced, and bloat-free.
+
+kde-plasma-desktop
+sddm
+sddm-theme-breeze
+plasma-nm
+plasma-pa
+plasma-discover
+plasma-discover-backend-flatpak
+bluedevil
+kde-config-gtk-style
+breeze-gtk-theme
+dolphin
+konsole
+kate
+ark
+kde-spectacle
+gwenview
+okular
+partitionmanager
+plymouth
+plymouth-themes
+
+# Calamares graphical installer for Live ISO (uses Sila's own /etc/calamares config)
+calamares

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160" role="img" aria-label="Sila Linux Stone Light Wallpaper">
+  <defs>
+    <linearGradient id="bg-light" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F2F4F7"/>
+      <stop offset="60%" stop-color="#E7EBF0"/>
+      <stop offset="100%" stop-color="#DCE2EA"/>
+    </linearGradient>
+    <linearGradient id="strata-light-1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E1E6ED"/>
+      <stop offset="100%" stop-color="#D5DCE5"/>
+    </linearGradient>
+    <linearGradient id="strata-light-2" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D8DFE8"/>
+      <stop offset="100%" stop-color="#E5E9F0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Base stone canvas -->
+  <rect width="3840" height="2160" fill="url(#bg-light)"/>
+
+  <!-- Subtle architectural strata planes -->
+  <polygon points="0,1280 1440,860 2640,1180 3840,760 3840,2160 0,2160" fill="url(#strata-light-1)"/>
+  <polygon points="0,1580 1120,1240 2320,1520 3840,1080 3840,2160 0,2160" fill="url(#strata-light-2)" opacity="0.85"/>
+  <polygon points="0,1860 1680,1520 2960,1780 3840,1540 3840,2160 0,2160" fill="#CFD7E2"/>
+
+  <!-- Chamfered monolith silhouette -->
+  <polygon points="2740,560 3180,560 3180,710 2890,710 2840,760 3100,760 3100,910 2660,910 2660,640" fill="#CBD3DF" opacity="0.5"/>
+  <polygon points="2740,810 3180,810 3180,1090 3100,1170 2660,1170 2660,1020 2950,1020 3000,970 2740,970" fill="#C2CCD9" opacity="0.5"/>
+
+  <!-- Single mineral teal horizon line -->
+  <polyline
+    points="0,1580 1120,1240 2320,1520 3840,1080"
+    fill="none"
+    stroke="#2E8B8B"
+    stroke-width="3"
+    opacity="0.45"
+  />
+</svg>

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Sila Driver Manager
+Comment=Inspect hardware and install official Debian drivers
+Exec=/usr/bin/sila-driver-manager
+Icon=/usr/share/sila/branding/sila-logo.svg
+Terminal=false
+Categories=System;HardwareSettings;Settings;

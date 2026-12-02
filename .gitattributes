@@ -1,0 +1,10 @@
+# Enforce Unix LF line endings for all Linux scripts, configs, and source files
+* text=auto eol=lf
+
+# Keep Windows PowerShell helper CRLF-friendly if edited on Windows (LF also works)
+*.ps1 text eol=crlf
+
+# Binary files
+*.png binary
+*.ico binary
+*.iso binary

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Sila Linux Monochrome Mark">
+  <polygon
+    points="72,32 208,32 208,80 120,80 104,96 184,96 184,144 48,144 48,56"
+    fill="currentColor"
+  />
+  <polygon
+    points="72,112 208,112 208,200 184,224 48,224 48,176 136,176 152,160 72,160"
+    fill="currentColor"
+    opacity="0.72"
+  />
+</svg>

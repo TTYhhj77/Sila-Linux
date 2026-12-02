@@ -1,0 +1,35 @@
+# Sila Linux — Desktop Environment Profiles
+# KDE Plasma 6 is baked into the Live ISO for offline installs.
+# GNOME and XFCE are available cleanly via netinstall when online.
+
+- name: "KDE Plasma 6 (Default — Offline Ready)"
+  name[th]: "KDE Plasma 6 (ค่าเริ่มต้น — ลงแบบออฟไลน์ได้)"
+  description: "Modern, familiar desktop layout with strong Wayland, high-refresh-rate display, and gaming support."
+  description[th]: "หน้าตาทันสมัย คุ้นมือคนย้ายมาจาก Windows รองรับจอ High-Hz และเล่นเกมได้ดี (ติดตั้งจากไฟล์ใน ISO ได้ทันที)"
+  selected: true
+  critical: false
+  packages: []
+
+- name: "GNOME Desktop (Optional — Requires Internet)"
+  name[th]: "GNOME Desktop (ทางเลือก — ต้องต่อเน็ต)"
+  description: "Clean, minimal workflow focused on keyboard navigation and laptop touchpad gestures."
+  description[th]: "หน้าตาสะอาดตา เรียบง่าย เน้นสมาธิและการใช้งานทัชแพดบนโน้ตบุ๊ก"
+  selected: false
+  critical: false
+  packages:
+    - gnome-core
+    - gnome-tweaks
+    - gnome-software-plugin-flatpak
+    - gdm3
+
+- name: "XFCE Desktop (Lightweight — Requires Internet)"
+  name[th]: "XFCE Desktop (เบาประหยัดทรัพยากร — ต้องต่อเน็ต)"
+  description: "Fast, low-memory traditional desktop well suited for older laptops and minimalist setups."
+  description[th]: "เบา กินแรมน้อยมาก เหมาะสำหรับคอมพิวเตอร์หรือโน้ตบุ๊กรุ่นเก่าที่ต้องการความนิ่งสูงสุด"
+  selected: false
+  critical: false
+  packages:
+    - xfce4
+    - xfce4-goodies
+    - lightdm
+    - lightdm-gtk-greeter
